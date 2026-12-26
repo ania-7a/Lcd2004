@@ -1,6 +1,6 @@
 {
   "name": "Lcd2004",
-  "version": "2.3.5",
+  "version": "2.3.6",
   "description": "A clear, lightweight library for liquid crystal displays that is easy to set up",
   "keywords": [
     "lcd",
@@ -10,15 +10,15 @@
   ],
   "authors": [
     {
-      "name": "ania-7abc",
-      "email": "ania_7@inbox.ru"
+      "name": "ania-7a",
+      "email": "ania.7amail+inbox@gmail.com"
     }
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ania-7abc/Lcd2004"
+    "url": "https://github.com/ania-7a/Lcd2004"
   },
-  "homepage": "https://github.com/ania-7abc/Lcd2004",
+  "homepage": "https://github.com/ania-7a/Lcd2004",
   "license": "MIT",
   "frameworks": "arduino",
   "platforms": "*",

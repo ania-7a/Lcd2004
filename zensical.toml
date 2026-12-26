@@ -1,13 +1,13 @@
 [project]
-site_url = "https://ania-7abc.github.io/Lcd2004/"
+site_url = "https://ania-7a.github.io/Lcd2004/"
 site_name = "Lcd2004 documentation"
 site_description = "A clear, lightweight library for liquid crystal displays that is easy to set up"
 site_author = "ania_7"
 
 copyright = "Copyright &copy; 2026 ania_7"
 
-repo_url = "https://github.com/ania-7abc/Lcd2004"
-repo_name = "ania-7abc/Lcd2004"
+repo_url = "https://github.com/ania-7a/Lcd2004"
+repo_name = "ania-7a/Lcd2004"
 
 [project.theme]
 language = "en"
@@ -56,7 +56,7 @@ toggle.name = "Switch to light mode"
 
  [[project.extra.social]]
  icon = "fontawesome/brands/github"
- link = "https://github.com/ania-7abc/Lcd2004"
+ link = "https://github.com/ania-7a/Lcd2004"
 
 [project.markdown_extensions]
 abbr = { }

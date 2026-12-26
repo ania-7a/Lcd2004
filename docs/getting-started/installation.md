@@ -10,14 +10,14 @@ In PlatformIO, add the library to your `platformio.ini` file under `lib_deps`
 
 ```ini
 lib_deps =
-    ania-7abc/Lcd2004
+    ania-7a/Lcd2004
 ```
 
 Then build your project. PlatformIO will download and install the library automatically
 
 ## Arduino IDE
 
-For Arduino IDE, you need to download the library as a ZIP file. Go to the PlatformIO registry page for `ania-7abc/Lcd2004` and use the download option to get the ZIP. Then open Arduino IDE, go to Sketch > Include Library > Add .ZIP Library... and select the downloaded file
+For Arduino IDE, you need to download the library as a ZIP file. Go to the PlatformIO registry page for `ania-7a/Lcd2004` and use the download option to get the ZIP. Then open Arduino IDE, go to Sketch > Include Library > Add .ZIP Library... and select the downloaded file
 
 ## Dependencies
 
