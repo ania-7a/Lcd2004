@@ -1,10 +1,6 @@
 #pragma once
 
-#if __has_include(<GyverGFX.h>)
 #include <GyverGFX.h>
-#else
-#error "Add GyverGFX library to your project to use Lcd2004gfx"
-#endif
 
 #define LCD_GFX_PPS_X 2
 
