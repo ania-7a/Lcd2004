@@ -1,30 +1,51 @@
+---
+title: Installation
+description: Add Lcd2004 to PlatformIO or Arduino IDE and verify that the headers are visible.
+icon: lucide/package
+tags:
+  - Guide
+---
+
 # Installation
 
-## Introduction
-
-This page explains how to add the Lcd2004 library to your project. The steps differ for PlatformIO and Arduino IDE. The library itself has no mandatory dependencies for basic use. If you plan to use the graphics class, you also need the GyverGFX library
+Lcd2004 is distributed through the PlatformIO Registry and the Arduino Library Manager. It is header-only, so installation is just adding the library to your project.
 
 ## PlatformIO
 
-In PlatformIO, add the library to your `platformio.ini` file under `lib_deps`
+Add the library to `lib_deps` in `platformio.ini`:
 
-```ini
-lib_deps =
-    ania-7a/Lcd2004
+```ini title="platformio.ini" hl_lines="5"
+[env:uno]
+platform = atmelavr
+board = uno
+framework = arduino
+lib_deps = ania-7a/Lcd2004
 ```
 
-Then build your project. PlatformIO will download and install the library automatically
+PlatformIO resolves and downloads the library on the next build. From the project directory:
+
+```bash
+pio run -t upload
+```
+
+To pin a release or a compatible range, use the usual PlatformIO syntax, for example `ania-7a/Lcd2004@^2.4.1`. Remove the constraint to follow the latest release.
 
 ## Arduino IDE
 
-For Arduino IDE, you need to download the library as a ZIP file. Go to the PlatformIO registry page for `ania-7a/Lcd2004` and use the download option to get the ZIP. Then open Arduino IDE, go to Sketch > Include Library > Add .ZIP Library... and select the downloaded file
+1. Open **Sketch → Include Library → Manage Libraries...**.
+2. Search for **Lcd2004**, select the library and click **Install**.
+3. Select your board and port, then open an example from **File → Examples → Lcd2004**.
 
-## Dependencies
+For an offline or manual install, download the archive from the [latest release](https://github.com/ania-7a/Lcd2004/releases/latest) and use **Sketch → Include Library → Add .ZIP Library...**. Keep the `src/` folder intact if you copy files into the sketchbook libraries folder by hand.
 
-If you want to use the graphics features, install the GyverGFX library as well. It is available through the Arduino Library Manager and PlatformIO. The other classes have no external dependencies
+## What gets installed
 
-## See also
+The library provides four headers: `<Lcd2004.h>`, `<Lcd2004xs.h>`, `<Lcd2004ru.h>` and `<Lcd2004gfx.h>`. Include only the one for the class you use; higher layers include the ones below them. The class overview is on the [home page](../index.md#classes), and the bundled `examples/` folder is described in [Bundled examples](examples.md).
 
-- [Getting started index](index.md)
-- [Quickstart](quickstart.md)
-- [Configuration index](../configuration/index.md)
+## Verify the installation
+
+Open `examples/core/hello-world` and compile it for your board. A successful compile confirms that the header is visible and the board package is installed. Wiring and upload come next.
+
+If compilation fails with `Lcd2004.h: No such file or directory`, the library is not in the active project or sketchbook; recheck `lib_deps` in PlatformIO or the installation entry in the Arduino Library Manager.
+
+Next: [Quickstart](quickstart.md) for a full first sketch, or [Wiring I2C](wiring-i2c.md) / [Wiring parallel](wiring-parallel.md) if the display is not connected yet.

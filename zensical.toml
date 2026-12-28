@@ -1,46 +1,92 @@
 [project]
 site_url = "https://ania-7a.github.io/Lcd2004/"
-site_name = "Lcd2004 documentation"
-site_description = "A clear, lightweight library for liquid crystal displays that is easy to set up"
+site_name = "Lcd2004"
+site_description = "A clear, lightweight Arduino library for HD44780 character displays, with I2C, virtual custom glyphs, Cyrillic text and graphics."
 site_author = "ania_7"
-
 copyright = "Copyright &copy; 2026 ania_7"
 
 repo_url = "https://github.com/ania-7a/Lcd2004"
 repo_name = "ania-7a/Lcd2004"
+edit_uri = "edit/main/docs/"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Getting started" = [
+    "getting-started/hardware.md",
+    "getting-started/power.md",
+    "getting-started/installation.md",
+    "getting-started/wiring-i2c.md",
+    "getting-started/wiring-parallel.md",
+    "getting-started/quickstart.md",
+    "getting-started/examples.md",
+    "getting-started/troubleshooting.md",
+  ] },
+  { "Guides" = [
+    { "Basics" = [
+      "guides/text-output.md",
+      "guides/display-control.md",
+      "guides/buffered-updates.md",
+      "guides/build-flags.md",
+    ] },
+    { "Custom glyphs" = [
+      "guides/glyph-bitmaps.md",
+      "guides/virtual-glyphs.md",
+      "guides/glyph-slots.md",
+      "guides/progmem-glyphs.md",
+    ] },
+    { "Cyrillic" = [
+      "guides/cyrillic.md",
+      "guides/cyrillic-custom.md",
+    ] },
+    { "Graphics" = [
+      "guides/graphics-setup.md",
+      "guides/graphics-canvas.md",
+      "guides/graphics-drawing.md",
+      "guides/graphics-animation.md",
+    ] },
+    { "Memory" = [
+      "guides/memory.md",
+      "guides/memory-base.md",
+      "guides/memory-glyphs.md",
+      "guides/memory-cyrillic.md",
+      "guides/memory-graphics.md",
+      "guides/memory-recipes.md",
+    ] },
+  ] },
+]
 
 [project.theme]
+variant = "modern"
 language = "en"
+
 features = [
-    "announce.dismiss",
-    "content.action.edit",
-    "content.action.view",
-    "content.code.annotate",
-    "content.code.copy",
-    "content.code.select",
-    "content.footnote.tooltips",
-    "content.tabs.link",
-    "content.tooltips",
-    "header.autohide",
-    "navigation.footer",
-    "navigation.indexes",
-    "navigation.instant",
-    "navigation.instant.prefetch",
-    "navigation.instant.progress",
-    "navigation.path",
-    "navigation.prune",
-    "navigation.sections",
-    "navigation.tabs",
-    "navigation.tabs.sticky",
-    "navigation.top",
-    "navigation.tracking",
-    "search.highlight",
-    "toc.follow",
+  "content.action.edit",
+  "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
 ]
 
 [project.theme.font]
 text = "Inter"
 code = "Jetbrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
@@ -52,39 +98,52 @@ toggle.name = "Switch to dark mode"
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
 toggle.icon = "lucide/moon"
-toggle.name = "Switch to light mode"
+toggle.name = "Switch to system preference"
 
- [[project.extra.social]]
- icon = "fontawesome/brands/github"
- link = "https://github.com/ania-7a/Lcd2004"
+[project.theme.icon.tag]
+default = "lucide/tag"
+core = "lucide/cpu"
+i2c = "lucide/cable"
+custom = "lucide/smile"
+virtual = "lucide/layers"
+cyrillic = "lucide/languages"
+graphics = "lucide/image"
+memory = "lucide/memory-stick"
+guide = "lucide/compass"
 
-[project.markdown_extensions]
-abbr = { }
-admonition = { }
-attr_list = { }
-def_list = { }
-footnotes = { }
-md_in_html = { }
-toc.permalink = true
-pymdownx.arithmatex.generic = true
-pymdownx.betterem = { }
-pymdownx.caret = { }
-pymdownx.details = { }
-pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
-pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
-pymdownx.highlight.anchor_linenums = true
-pymdownx.highlight.line_spans = "__span"
-pymdownx.highlight.pygments_lang_class = true
-pymdownx.inlinehilite = { }
-pymdownx.keys = { }
-pymdownx.magiclink = { }
-pymdownx.mark = { }
-pymdownx.smartsymbols = { }
- pymdownx.snippets.base_path = "includes"
-pymdownx.superfences.custom_fences = [
-    { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
-]
-pymdownx.tabbed.alternate_style = true
-pymdownx.tabbed.combine_header_slug = true
-pymdownx.tasklist.custom_checkbox = true
-pymdownx.tilde = { }
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/ania-7a/Lcd2004"
+name = "GitHub repository"
+
+[[project.extra.social]]
+icon = "simple/platformio"
+link = "https://registry.platformio.org/libraries/ania-7a/Lcd2004"
+name = "PlatformIO Registry"
+
+[[project.extra.social]]
+icon = "simple/arduino"
+link = "https://www.arduino.cc/reference/en/libraries/lcd2004/"
+name = "Arduino Library Manager"
+
+[project.extra.tags]
+"Core" = "core"
+"I2C" = "i2c"
+"Custom characters" = "custom"
+"Virtual slots" = "virtual"
+"Cyrillic" = "cyrillic"
+"Graphics" = "graphics"
+"Memory" = "memory"
+"Guide" = "guide"
+
+[project.plugins.tags]
+
+[project.plugins.llmstxt]
+enabled = true
+full_output = "llms-full.txt"
+markdown_description = "Documentation for the Lcd2004 Arduino library: hardware, power, installation, wiring, quickstart, examples, troubleshooting, text output, display control, buffered updates, build flags, custom glyphs, virtual slots, PROGMEM glyphs, Cyrillic, graphics, memory measurements and recipes."
+
+[project.plugins.llmstxt.sections]
+"Overview" = ["index.md"]
+"Getting started" = ["getting-started/*.md"]
+"Guides" = ["guides/*.md"]

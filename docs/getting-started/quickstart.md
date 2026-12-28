@@ -1,74 +1,63 @@
+---
+title: Quickstart
+description: Upload your first Lcd2004 sketch over I2C or 4-bit parallel wiring.
+icon: lucide/rocket
+tags:
+  - Guide
+  - Core
+  - I2C
+---
+
 # Quickstart
 
-## Introduction
+This walkthrough uses an Arduino Uno and a 16×2 HD44780 display. Choose the wiring that matches your hardware — [Wiring I2C](wiring-i2c.md) or [Wiring parallel](wiring-parallel.md) — and check [Power, contrast and backlight](power.md) before powering on. Both sketches below produce the same text.
 
-This page shows how to connect your display and print a simple message. You can use I2C or 4-bit parallel mode. Both
-examples assume an Arduino Uno and a 16x2 display
+## First sketch
 
-## I2C connection
+=== "I2C backpack"
 
-You need an I2C backpack based on PCF8574 or similar. Connect the backpack to the display, then connect the backpack to
-your board
+    ```cpp
+    #include <Wire.h>
+    #include <Lcd2004.h>
 
-| PCF8574 | Arduino |
-|---------|---------|
-| VCC     | 5V      |
-| GND     | GND     |
-| SDA     | A4      |
-| SCL     | A5      |
+    Lcd2004 lcd(0x27, 16, 2); // address, columns, rows
 
-The I2C address is often 0x27 or 0x3F. If you are not sure, run an I2C scanner sketch to find it
+    void setup() {
+        Wire.begin();          // required before lcd.init()
+        lcd.init();
+        lcd.println("Hello, world!");
+    }
 
-## 4-bit connection
+    void loop() {}
+    ```
 
-Connect the display directly to your board. Also, you need a contrast potentiometer connected to V0
+=== "4-bit parallel"
 
-| LCD | Arduino | LCD | Arduino |
-|-----|---------|-----|---------|
-| GND | GND     | D0  | -       |
-| VDD | 5V      | D1  | -       |
-| RS  | 12      | D2  | -       |
-| RW  | GND     | D3  | -       |
-| E   | 11      | D4  | 5       |
-| BLA | 5V      | D5  | 4       |
-| BLK | GND     | D6  | 3       |
-|     |         | D7  | 2       |
+    ```cpp
+    #include <Lcd2004.h>
 
-Adjust the pins to match your wiring
+    Lcd2004 lcd(12, 11, 5, 4, 3, 2, 16, 2); // RS, E, D4-D7, columns, rows
 
-## Hello World with I2C
+    void setup() {
+        lcd.init();
+        lcd.println("Hello, world!");
+    }
 
-```cpp
-#include <Lcd2004.h>
+    void loop() {}
+    ```
 
-Lcd2004 lcd(0x27, 16, 2);
+Compile and upload the sketch. The display should show `Hello, world!` on the first row. If it stays empty, turn the contrast pot first, then check [Troubleshooting](troubleshooting.md).
 
-void setup() {
-    lcd.init();
-    lcd.print("Hello, world!");
-}
+## What the sketch does
 
-void loop() {}
-```
+- **Constructor:** stores the pins or I2C address and the display dimensions. Parallel constructors also configure their pins as outputs. It does not talk to the display yet.
+- **`init()`:** waits for the display to power up, runs the HD44780 startup sequence, turns on the display and backlight, and clears the screen. It accepts `LCD_FONT_5X8` (`0`, default) or `LCD_FONT_5X10` (`1`) where the module supports the taller font. In I2C mode, `Wire.begin()` must run first.
+- **`print()` / `println()`:** come from Arduino's `Print` class. `Lcd2004` tracks the cursor and handles `'\n'`, `'\r'` and `'\b'` by default.
+- **`loop()`:** can stay empty for static text.
 
-## Hello World with 4-bit
+## Next steps
 
-```cpp
-#include <Lcd2004.h>
-
-Lcd2004 lcd(12, 11, 5, 4, 3, 2, 16, 2);
-
-void setup() {
-    lcd.init();
-    lcd.print("Hello, world!");
-}
-
-void loop() {
-}
-```
-
-## See also
-
-- [Basic usage](../guides/basic-usage.md)
-- [I2C](../guides/i2c.md)
-- [Getting started index](index.md)
+- [Text output and positioning](../guides/text-output.md) — printing values, cursor coordinates and control characters.
+- [Screen, cursor and backlight](../guides/display-control.md) — clear, display on/off, cursor modes and updating values in place.
+- [Bundled examples](examples.md) — ready-made sketches for every feature.
+- [Custom glyphs](../guides/glyph-bitmaps.md), [Cyrillic text](../guides/cyrillic.md) and [Graphics](../guides/graphics-setup.md) when you need more than plain text.
