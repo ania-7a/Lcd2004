@@ -30,12 +30,14 @@ class Lcd2004gfx : Lcd2004xs, public GyverGFX
 
     void bufferWrite(const uint16_t x, const uint16_t y, const bool value)
     {
-        bitWrite(buffer[(x + y * _w) / 8], x % 8, value);
+        const uint32_t pos = x + y * _w;
+        bitWrite(buffer[pos / 8], pos % 8, value);
     }
 
     bool bufferRead(const uint16_t x, const uint16_t y) const
     {
-        return bitRead(buffer[(x + y * _w) / 8], x % 8);
+        const uint32_t pos = x + y * _w;
+        return bitRead(buffer[pos / 8], pos % 8);
     }
 
 public:
@@ -65,10 +67,10 @@ public:
             if (i & 1) { symbol[3] |= 0b11000000;
  symbol[4] |= 0b11000000; }
 #else
-            if (i & 8) { symbol[1] |= 0b11000; symbol[2] |= 0b11000; }
-            if (i & 4) { symbol[5] |= 0b11000; symbol[6] |= 0b11000; }
-            if (i & 2) { symbol[1] |= 0b00011; symbol[2] |= 0b00011; }
-            if (i & 1) { symbol[5] |= 0b00011; symbol[6] |= 0b00011; }
+            if (i & 8) { symbol[0] |= 0b00000110; symbol[1] |= 0b00000110; }
+            if (i & 4) { symbol[0] |= 0b01100000; symbol[1] |= 0b01100000; }
+            if (i & 2) { symbol[3] |= 0b00000110; symbol[4] |= 0b00000110; }
+            if (i & 1) { symbol[3] |= 0b01100000; symbol[4] |= 0b01100000; }
 #endif
             // @formatter:on
 
