@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <Wire.h>
 
 #define LCD_VIRTUAL_SLOTS 32
 #include <Lcd2004xs.h>
@@ -48,6 +49,7 @@ void makeFrame(const uint8_t frame, uint8_t (&symbol)[5])
 
 void setup()
 {
+    Wire.begin();
     lcd.init();
 
     for (uint8_t i = 0; i < 32; i++)

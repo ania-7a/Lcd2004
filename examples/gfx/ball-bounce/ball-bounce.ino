@@ -3,7 +3,7 @@
 
 Lcd2004gfx lcd(12, 11, 20, 9, 8, 7, 6, 5, 4, 3, 16, 2);
 
-int16_t x = 0;
+int16_t x = 1;
 int8_t dx = 1;
 
 void setup()
@@ -17,12 +17,12 @@ void loop()
 {
     lcd.clear();
 
-    lcd.circle(x, 4, 2, GFX_FILL);
+    lcd.circle(x, lcd.height() / 2, 1, GFX_FILL);
 
     lcd.update();
 
     x += dx;
-    if (x <= 0 || x >= 39)
+    if (x <= 1 || x >= lcd.width() - 2)
         dx = -dx;
 
     delay(80);

@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <Wire.h>
 
 constexpr byte AnimationLength = 14;
 const uint8_t Animation[AnimationLength * 5] PROGMEM = {
@@ -31,6 +32,7 @@ const uint8_t delays[AnimationLength] = {
 
 void setup()
 {
+    Wire.begin();
     lcd.init();
     lcd.print(' ');
     for (int i = 0; i < AnimationLength; i++)
