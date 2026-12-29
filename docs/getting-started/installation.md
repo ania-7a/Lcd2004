@@ -28,7 +28,7 @@ PlatformIO resolves and downloads the library on the next build. From the projec
 pio run -t upload
 ```
 
-To pin a release or a compatible range, use the usual PlatformIO syntax, for example `ania-7a/Lcd2004@^2.4.1`. Remove the constraint to follow the latest release.
+To pin a release or a compatible range, use the usual PlatformIO syntax, for example `ania-7a/Lcd2004@^2.4.2`. Remove the constraint to follow the latest release.
 
 ## Arduino IDE
 
