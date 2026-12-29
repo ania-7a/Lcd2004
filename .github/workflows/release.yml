@@ -1,0 +1,43 @@
+name: Releases
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Create missing releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mapfile -t tags < <(git tag --list 'v*' --sort=v:refname)
+          for i in "${!tags[@]}"; do
+            tag="${tags[$i]}"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              continue
+            fi
+            if (( i == 0 )); then
+              notes="Initial release."
+            else
+              prev="${tags[$((i - 1))]}"
+              notes="**Full Changelog**: https://github.com/${GITHUB_REPOSITORY}/compare/${prev}...${tag}"
+            fi
+            gh release create "$tag" --verify-tag --title "$tag" --notes "$notes"
+          done
